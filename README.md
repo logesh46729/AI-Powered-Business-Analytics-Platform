@@ -1,153 +1,193 @@
-# AI-Powered Business Analytics Platform
+# AI-Powered Business Analytics Platform for Bank Customer Churn Prediction
 
-An end-to-end customer churn analytics project using **FT-Transformer**, **XGBoost**, and a **Logistic Regression stacking meta-learner**, with a **Streamlit** dashboard.
+An AI-powered business analytics platform that predicts customer churn using structured banking data and presents prediction results through an interactive Streamlit dashboard.
 
-> **Project scope:** This is a PPT-aligned educational implementation of the proposed workflow. It is not a claim of exact reproduction of every setting or result in the referenced research paper. See [`reports/ASSUMPTIONS_AND_PAPER_ALIGNMENT.md`](reports/ASSUMPTIONS_AND_PAPER_ALIGNMENT.md).
+The platform combines traditional machine learning and deep learning models to estimate customer churn risk and support data-driven customer-retention decisions.
 
-## Highlights
+## Project Overview
 
-- Customer churn data loading, validation, cleaning, and preprocessing.
-- Exploratory Data Analysis (EDA) for churn distribution and customer patterns.
-- FT-Transformer-style tabular deep-learning model.
-- XGBoost gradient-boosted tree classifier.
-- Leakage-aware stacking using out-of-fold (OOF) predictions and Logistic Regression.
-- Evaluation with Accuracy, Precision, Recall, F1-score, ROC-AUC, PR-AUC, and confusion matrices.
-- Streamlit dashboard for model comparison, churn analytics, and CSV-based predictions.
+Customer churn is a major challenge for banks because losing existing customers can affect revenue, customer relationships, and long-term business growth. This project uses machine learning and deep learning techniques to identify customers who may be likely to leave a bank.
 
-## Workflow
+The system processes banking customer data, generates churn predictions using multiple models, combines model outputs through an ensemble approach, and displays the results in an interactive dashboard.
 
-```text
-Customer CSV
-    ↓
-Data validation and preprocessing
-    ↓
-Exploratory Data Analysis
-    ↓
- ┌─────────────────────┬─────────────────────┐
- │    FT-Transformer   │       XGBoost        │
- └─────────────────────┴─────────────────────┘
-    ↓                         ↓
-      Out-of-fold predictions
-                 ↓
-    Logistic Regression meta-learner
-                 ↓
-       Final churn probability
-                 ↓
-    Evaluation and business dashboard
-```
+## Key Features
 
-## Tech stack
+- **Banking data analysis:** Accepts customer records from the banking dataset.
+- **Data preprocessing:** Prepares input data for model inference using the project's preprocessing workflow.
+- **Multiple predictive models:** Uses FT-Transformer, XGBoost, and Logistic Regression.
+- **Ensemble prediction:** Combines model probability outputs to produce an overall churn-risk estimate.
+- **Risk categorization:** Converts the predicted probability into a customer risk category according to the configured threshold/rules.
+- **Interactive dashboard:** Presents customer-level predictions and analytical insights through Streamlit.
+- **Batch prediction:** Supports prediction on uploaded CSV data.
+- **Export support:** Provides downloadable prediction results and report outputs where implemented in the application.
 
-- **Language:** Python 3.11
-- **Data:** Pandas, NumPy
-- **Machine learning:** Scikit-learn, XGBoost
-- **Deep learning:** PyTorch
-- **Dashboard:** Streamlit
-- **Visualization:** Matplotlib, Seaborn
+## Technology Stack
 
-## Dataset
+| Area | Technologies |
+|---|---|
+| Programming language | Python |
+| Dashboard | Streamlit |
+| Machine learning | XGBoost, Logistic Regression |
+| Deep learning | FT-Transformer |
+| Data processing | Pandas, NumPy |
+| Model evaluation | Scikit-learn |
+| Visualization | Plotly / Matplotlib (as used in the application) |
 
-The project supports the IBM Telco Customer Churn sample dataset (7,043 customer records).
+## System Workflow
 
-- [IBM Telco Customer Churn dataset (CSV)](https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv)
-- [IBM source repository](https://github.com/IBM/telco-customer-churn-on-icp4d)
+1. **Data input:** Provide customer details manually or upload a banking customer CSV file.
+2. **Preprocessing:** Validate and transform the input using the preprocessing configuration saved with the trained models.
+3. **Model inference:** Generate churn probabilities using FT-Transformer, XGBoost, and Logistic Regression.
+4. **Ensemble stage:** Combine the individual model outputs using the configured ensemble method.
+5. **Risk assessment:** Assign a churn-risk category based on the configured decision threshold.
+6. **Dashboard presentation:** Display prediction results and business-oriented analytical insights.
+7. **Export:** Download supported prediction results or reports.
 
-Download the CSV and save it as:
+## Project Structure
+
+The following is the intended high-level structure. Refer to the repository for the exact files and folders available in the current version.
 
 ```text
-data/raw/Telco-Customer-Churn.csv
+AI-Powered-Business-Analytics-Platform/
+│
+├── app.py                  # Streamlit dashboard
+├── run_pipeline.py         # Model training / pipeline entry point
+├── requirements.txt        # Python dependencies
+│
+├── src/
+│   ├── data_utils.py       # Data loading and preprocessing utilities
+│   ├── ft_transformer.py   # FT-Transformer implementation
+│   └── pipeline.py         # Model pipeline and orchestration
+│
+├── data/                   # Banking dataset and related data files
+├── models/                 # Trained models and preprocessing artifacts
+├── results/                # Evaluation and prediction outputs
+├── reports/                # Generated reports
+│
+└── README.md
 ```
 
-Review the source repository's terms before redistributing the dataset. **Do not upload private or personally identifiable customer data to this public repository.**
+## Getting Started
 
-## Installation (Windows PowerShell)
+### 1. Clone the repository
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+```bash
+git clone https://github.com/logesh46729/AI-Powered-Business-Analytics-Platform.git
+cd AI-Powered-Business-Analytics-Platform
+```
+
+### 2. Create a virtual environment
+
+**Windows:**
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-If PowerShell blocks activation, use Command Prompt:
+### 4. Run the application
 
-```bat
-.venv\Scripts\activate.bat
-```
-
-## Run the pipeline
-
-```bash
-python run_pipeline.py --download-data
-```
-
-For a faster development/smoke-test run:
-
-```bash
-python run_pipeline.py --fast
-```
-
-For a custom CSV:
-
-```bash
-python run_pipeline.py --input path/to/customer_data.csv --target Churn
-```
-
-The target column must be binary. The default target is `Churn`; supported labels include `Yes/No`, `1/0`, and `True/False`. Some datasets may require schema-specific cleaning.
-
-## Launch the dashboard
-
-After successfully running the pipeline:
+Launch the Streamlit dashboard:
 
 ```bash
 streamlit run app.py
 ```
 
-The dashboard uses the generated files in `results/` and the saved model bundle in `models/`. These files are created locally when the pipeline runs and are intentionally excluded from this Git repository.
+Open the local URL displayed in the terminal (usually `http://localhost:8501`).
 
-## Repository structure
+### 5. Run the training pipeline
 
-```text
-.
-├── app.py
-├── run_pipeline.py
-├── requirements.txt
-├── src/
-│   ├── data_utils.py
-│   ├── ft_transformer.py
-│   └── pipeline.py
-├── data/
-│   └── README.md
-├── models/          # generated model files are ignored by Git
-├── results/         # generated metrics and plots are ignored by Git
-└── reports/
-    ├── ASSUMPTIONS_AND_PAPER_ALIGNMENT.md
-    ├── PRESENTATION_SUMMARY.md
-    ├── REPORT_OUTLINE.md
-    ├── RESULTS_SUMMARY.md
-    └── 7_DAY_PLAN.md
+If you want to train or regenerate the model artifacts, run:
+
+```bash
+python run_pipeline.py
 ```
 
-## Important notes
+Run this step only when the required dataset and configuration files are available. If the repository already contains the trained model artifacts required by the dashboard, you may be able to launch the application directly.
 
-- The pipeline may generate synthetic data as a fallback when the public dataset cannot be downloaded. Synthetic data is only for software testing; **do not report its metrics as research results**.
-- Report only results from a clearly identified dataset and evaluation split.
-- The test set should be reserved for final evaluation, not model or threshold tuning.
-- A stacking ensemble is not guaranteed to outperform its base models; compare all models fairly.
-- Model predictions are estimates, not guaranteed future outcomes or proof of causation.
+## Dataset
 
-## Further documentation
+This project uses **banking customer data** for customer churn prediction. The dataset contains structured customer information used to identify patterns associated with customers leaving a bank.
 
-- [Assumptions and paper alignment](reports/ASSUMPTIONS_AND_PAPER_ALIGNMENT.md)
-- [Report outline](reports/REPORT_OUTLINE.md)
-- [Presentation summary](reports/PRESENTATION_SUMMARY.md)
-- [Seven-day implementation plan](reports/7_DAY_PLAN.md)
+Place the dataset in the expected project data directory and use the filename and column format required by the pipeline.
+
+> Note: This repository's dataset is banking-related. It should not be described as the IBM Telco Customer Churn dataset unless that dataset is actually added to and used by the project.
+
+## Models Used
+
+### 1. FT-Transformer
+A transformer-based architecture designed for tabular data. It learns relationships between structured customer features to estimate churn probability.
+
+### 2. XGBoost
+A gradient-boosting algorithm that builds an ensemble of decision trees. It is used to model nonlinear relationships in customer data.
+
+### 3. Logistic Regression
+A traditional classification algorithm used as an additional predictive model and comparison point.
+
+### 4. Ensemble Prediction
+The platform combines the probability outputs from the individual models using the ensemble method implemented in the project. The final churn probability is used for risk categorization.
+
+## Evaluation
+
+Model performance should be reported using the metrics generated by the current experiment, such as:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+- Confusion matrix
+
+Add the final measured values from your latest reproducible evaluation here. Do not use estimated or placeholder scores as actual results.
+
+## Application
+
+The Streamlit application is designed to support:
+
+- Individual customer churn prediction.
+- CSV-based batch prediction.
+- Customer churn-risk identification.
+- Presentation of model outputs and analytical insights.
+- Downloading supported prediction results and reports.
+
+## Use Cases
+
+- Identifying customers who may be at risk of leaving a bank.
+- Supporting customer-retention planning.
+- Understanding patterns associated with customer churn.
+- Helping banking teams prioritize customer-retention efforts.
+
+## Future Enhancements
+
+- Explainable AI using SHAP or other feature-importance methods.
+- Model monitoring and data-drift detection.
+- Integration with live banking data sources.
+- Additional business KPIs and customer-segmentation insights.
+
+## Disclaimer
+
+This project is developed for academic and educational purposes. Predictions are model estimates and should not be treated as guaranteed customer behavior or used as the sole basis for real banking decisions.
 
 ## Author
 
-**S. Logesh**  
-Final-year Computer Science and Engineering student
+**S. Logesh**
 
-## License
+GitHub: [@logesh46729](https://github.com/logesh46729)
 
-This repository's original source code is provided under the MIT License. Dataset rights and terms remain with their respective owners.
+---
+
+If you find this project useful, consider giving the repository a ⭐ on GitHub.
